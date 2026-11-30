@@ -1,0 +1,427 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Manoj Kumar Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: dark single-page portfolio. Sticky nav, hero with phone home screen, stats, skills and highlights, filterable project cards, timeline, contact. */
+:root {
+  --bg: #0B0F14;
+  --surface: #111823;
+  --surface-2: #162030;
+  --fg: #E8EEF7;
+  --muted: #8C9BB1; 
+  --line: #1F2B3C;
+  --accent: #5B9BFF; 
+  --accent-ink: #07101D;
+  --ok: #3DD68C;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 10; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+section[id], main[id] { scroll-margin-top: 80px; }
+
+.wrap { width: 100%; max-width: 1120px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.label { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+
+/* nav */
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 11; background: var(--bg); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; flex-wrap: wrap; padding-block: 8px; }
+.logo { font-family: var(--font-mono); font-size: 15px; text-decoration: none; font-weight: 500; }
+.logo span { color: var(--accent); }
+.links { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.links a { font-size: 14px; color: var(--muted); text-decoration: none; }
+.links a:hover { color: var(--fg); }
+.links a.pill { color: var(--accent-ink); background: var(--accent); padding: 8px 16px; border-radius: 999px; font-weight: 500; }
+
+/* hero */
+.hero { padding-block: 72px 56px; }
+.hero .grid { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 56px; align-items: center; }
+.badge { display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 13px; color: var(--muted); }
+.badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+.hero h1 { font-size: clamp(2.3rem, 6vw, 4.2rem); font-weight: 700; margin-top: 22px; max-width: 15ch; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero .lede { margin-top: 22px; max-width: 58ch; color: var(--muted); font-size: 1.05rem; }
+.exp-tag { display: inline-block; margin-top: 20px; font-family: var(--font-mono); font-size: 13px; padding: 4px 12px; border-radius: 8px; background: var(--surface-2); color: var(--fg); }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+.btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; border-radius: 12px; font-weight: 500; font-size: 15px; text-decoration: none; border: 1px solid var(--line); background: var(--surface); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.socials { display: flex; gap: 18px; margin-top: 24px; font-size: 14px; color: var(--muted); flex-wrap: wrap; }
+.socials a { text-underline-offset: 4px; }
+
+.phone { width: 100%; max-width: 280px; margin-inline: auto; border: 9px solid #05080C; border-radius: 42px; background: var(--surface-2); padding: 32px 14px 24px; position: relative; box-shadow: 0 0 0 1px var(--line); }
+.phone::before { content: ""; position: absolute; top: 9px; left: 50%; width: 70px; height: 15px; margin-left: -35px; border-radius: 10px; background: #05080C; }
+.home { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 6px; }
+.home div { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; }
+.icon { width: 54px; height: 54px; border-radius: 14px; display: grid; place-items: center; color: #fff; font-family: var(--font-display); font-weight: 700; font-size: 18px; box-shadow: 0 1px 0 rgba(255,255,255,.22) inset, 0 3px 8px rgba(0,0,0,.4); }
+.home small { font-size: 10.5px; line-height: 1.2; color: var(--muted); text-align: center; overflow-wrap: anywhere; }
+
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 64px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.stat { padding: 22px 24px; border-right: 1px solid var(--line); }
+.stat:last-child { border-right: 0; }
+.stat b { display: block; font-family: var(--font-display); font-size: 2.1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 13px; color: var(--muted); }
+
+/* sections */
+section { padding-block: 72px; }
+.head { display: flex; flex-direction: column; gap: 10px; margin-bottom: 40px; }
+.head h2 { font-size: clamp(1.7rem, 4vw, 2.5rem); font-weight: 700; }
+.head p { color: var(--muted); max-width: 60ch; }
+
+/* skills */
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+.skill { padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); min-width: 0; }
+.skill h3 { font-family: var(--font-mono); font-weight: 500; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { padding: 4px 11px; border-radius: 8px; background: var(--surface-2); font-size: 13.5px; }
+
+.shine { margin-top: 56px; }
+.shine h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 20px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+.card { padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); min-width: 0; }
+.card b { display: block; font-family: var(--font-display); font-size: 1.8rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+.card h4 { margin: 6px 0 8px; font-size: 1.05rem; font-family: var(--font-display); }
+.card p { color: var(--muted); font-size: 14.5px; }
+
+/* projects */
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
+.filters button { min-height: 40px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font: inherit; font-size: 14px; cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 500; }
+.projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 16px; }
+.proj { display: flex; flex-direction: column; gap: 12px; padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); min-width: 0; }
+.proj[hidden] { display: none; }
+.proj .ic { display: flex; align-items: center; gap: 14px; }
+.proj .ic .icon { flex: none; }
+.proj h3 { font-size: 1.3rem; font-weight: 700; }
+.proj .dom { font-family: var(--font-mono); font-size: 12px; color: var(--accent); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 4px; }
+.proj .about { color: var(--muted); font-size: 15px; }
+.proj ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14.5px; }
+.proj li::marker { color: var(--accent); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; }
+.tag { font-family: var(--font-mono); font-size: 11.5px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.tag.fw { border-color: var(--accent); color: var(--accent); }
+
+.stores { display: flex; gap: 10px; flex-wrap: wrap; padding-top: 6px; }
+.store { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); font-size: 13.5px; font-weight: 500; text-decoration: none; }
+.store:hover { border-color: var(--accent); color: var(--accent); }
+
+/* timeline */
+.tl { position: relative; display: grid; gap: 20px; }
+.role { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 20px; }
+.role .dot { width: 56px; height: 56px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); display: grid; place-items: center; font-family: var(--font-mono); font-size: 15px; color: var(--accent); }
+.role .body { padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); min-width: 0; }
+.role .when { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); }
+.role h3 { font-size: 1.35rem; font-weight: 700; margin-top: 6px; }
+.role .org { color: var(--muted); font-size: 15px; margin-top: 2px; }
+.role ul { margin: 16px 0 0; padding-left: 18px; display: grid; gap: 8px; max-width: 68ch; }
+.role li::marker { color: var(--accent); }
+
+/* contact */
+.contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+.contact .pitch h2 { font-size: clamp(1.8rem, 4.4vw, 2.8rem); font-weight: 700; }
+.contact .pitch p { margin-top: 16px; color: var(--muted); max-width: 44ch; }
+.rows { border: 1px solid var(--line); border-radius: 18px; background: var(--surface); overflow: hidden; }
+.row { display: grid; grid-template-columns: 90px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+.row:last-child { border-bottom: 0; }
+.row .label { color: var(--muted); }
+.row .v { overflow-wrap: anywhere; user-select: all; }
+.row a.v { user-select: auto; text-underline-offset: 4px; text-decoration-color: var(--accent); }
+.copy { min-height: 34px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface-2); color: var(--fg); font: inherit; font-size: 13px; cursor: pointer; }
+.copy:hover { border-color: var(--accent); }
+
+footer { border-top: 1px solid var(--line); padding-block: 32px 48px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--muted); font-size: 13px; }
+
+@media (max-width: 860px) {
+  .hero .grid { grid-template-columns: minmax(0, 1fr); }
+  .hero .phone { display: none; }
+  .hero { padding-block: 48px 40px; }
+  .contact { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  section { padding-block: 52px; }
+}
+@media (max-width: 560px) {
+  .stats { grid-template-columns: minmax(0, 1fr); }
+  .stat { border-right: 0; border-bottom: 1px solid var(--line); }
+  .stat:last-child { border-bottom: 0; }
+  .role { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .role .dot { width: 44px; height: 44px; border-radius: 12px; }
+  .row { grid-template-columns: minmax(0, 1fr) auto; }
+  .row .label { grid-column: 1 / -1; }
+  .links { gap: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">manoj<span>.dev</span></a>
+    <nav class="links" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a class="pill" href="#contact">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div class="grid">
+        <div>
+          <span class="badge"><i></i>Available for mobile projects</span>
+          <h1>Building fast <em>cross-platform</em> mobile apps</h1>
+          <p class="lede">I am Manoj Kumar, a React Native developer in Jodhpur. I design and ship Android and iOS apps in JavaScript, TypeScript and Flutter, with REST APIs, Firebase and performance tuning behind every screen.</p>
+          <span class="exp-tag">3.5+ years experience</span>
+          <div class="cta">
+            <a class="btn primary" href="#projects">View projects</a>
+            <a class="btn" href="#contact">Get in touch</a>
+          </div>
+          <div class="socials">
+            <a href="https://www.linkedin.com/in/manoj-kumar-22b893236" target="_blank" rel="noopener">LinkedIn</a>
+            <span>Jodhpur, Rajasthan</span>
+          </div>
+        </div>
+        <div class="phone" aria-hidden="true"><div class="home" id="heroHome"></div></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>3.5+</b><span>years of experience</span></div>
+        <div class="stat"><b>8+</b><span>production apps shipped</span></div>
+        <div class="stat"><b>2</b><span>platforms: Android and iOS</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="head">
+        <p class="label">About</p>
+        <h2>A full mobile toolkit</h2>
+        <p>Results-driven React Native developer who has delivered scalable, high-performance apps for fintech, edtech, healthcare and utility domains, serving thousands of active users. Strong at UI components, app performance, state management and working across teams.</p>
+      </div>
+      <div class="skills" id="skills">
+        <div class="skill"><h3>Mobile</h3><div class="chips"><span class="chip">React Native</span><span class="chip">Flutter</span><span class="chip">Dart</span></div></div>
+        <div class="skill"><h3>Languages</h3><div class="chips"><span class="chip">JavaScript (ES6+)</span><span class="chip">TypeScript</span></div></div>
+        <div class="skill"><h3>State management</h3><div class="chips"><span class="chip">Redux</span><span class="chip">Redux Toolkit</span><span class="chip">Context API</span></div></div>
+        <div class="skill"><h3>Backend and APIs</h3><div class="chips"><span class="chip">REST APIs</span><span class="chip">Firestore</span><span class="chip">Firebase Auth</span><span class="chip">Cloud Messaging</span><span class="chip">Realtime Database</span><span class="chip">JSON</span></div></div>
+        <div class="skill"><h3>UI and navigation</h3><div class="chips"><span class="chip">React Navigation</span><span class="chip">Styled Components</span><span class="chip">Flexbox</span><span class="chip">Animated API</span></div></div>
+        <div class="skill"><h3>Tools</h3><div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">VS Code</span><span class="chip">Android Studio</span><span class="chip">Xcode</span><span class="chip">Postman</span></div></div>
+        <div class="skill"><h3>Also</h3><div class="chips"><span class="chip">Google Maps API</span><span class="chip">Push notifications</span><span class="chip">Performance optimization</span><span class="chip">Agile / Scrum</span></div></div>
+      </div>
+
+      <div class="shine">
+        <h3>Where I add the most</h3>
+        <div class="cards">
+          <div class="card"><b>25–30%</b><h4>Performance</h4><p>Cut unnecessary re-renders in Nifty Trader. Code-splitting and lazy loading improved screen load times by 20% at Geekologix.</p></div>
+          <div class="card"><b>Live</b><h4>Real-time data</h4><p>Live market and match APIs, plus Firebase for real-time sync across trading, sports and task apps.</p></div>
+          <div class="card"><b>Secure</b><h4>Protected apps</h4><p>Encrypted storage, secure data sync and biometric authentication in ZipSecure.</p></div>
+          <div class="card"><b>~20%</b><h4>Faster builds</h4><p>Reusable, modular UI components and React Navigation flows reduced development time by about 20%.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="head">
+        <p class="label">Featured projects</p>
+        <h2>Selected work</h2>
+        <p>Nine apps built in React Native and Flutter. Use the filter to switch framework.</p>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Filter projects by framework">
+        <button type="button" data-f="All" aria-pressed="true">All</button>
+        <button type="button" data-f="React Native" aria-pressed="false">React Native</button>
+        <button type="button" data-f="Flutter" aria-pressed="false">Flutter</button>
+      </div>
+      <div class="projects" id="projects-grid"></div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="head">
+        <p class="label">Work experience</p>
+        <h2>Career timeline</h2>
+      </div>
+      <div class="tl">
+        <div class="role">
+          <div class="dot">now</div>
+          <div class="body">
+            <div class="when">Nov 2024 – Present</div>
+            <h3>React Native Developer</h3>
+            <p class="org">Geekologix · Jodhpur, Rajasthan</p>
+            <ul>
+              <li>Build and maintain cross-platform React Native apps for Android and iOS with UI/UX designers and backend engineers.</li>
+              <li>Created reusable UI components and complex navigation flows with React Navigation, cutting development time by about 20%.</li>
+              <li>Integrated REST APIs and Firebase (Firestore, Authentication, Cloud Messaging) for real-time data and push notifications.</li>
+              <li>Improved screen load times by 20% with code-splitting, lazy loading and memoization.</li>
+              <li>Run code reviews, enforce strict TypeScript typing and keep the architecture clean.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="role">
+          <div class="dot">&rarr;</div>
+          <div class="body">
+            <div class="when">Mar 2023 – Nov 2024</div>
+            <h3>React Native Developer</h3>
+            <p class="org">Yana Technology · Jodhpur, Rajasthan</p>
+            <ul>
+              <li>Built and shipped 6+ production apps in React Native and Flutter across fintech, edtech, sports, security and utility.</li>
+              <li>Developed task lists, appointment schedulers, live sports dashboards, trading charts and secure login screens.</li>
+              <li>Led performance work on Nifty Trader, removing unnecessary re-renders for a 25–30% improvement.</li>
+              <li>Integrated live market APIs for real-time stock and index data in chart views.</li>
+              <li>Added encrypted storage, secure data sync and biometric authentication to ZipSecure.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <div class="pitch">
+          <p class="label">Contact</p>
+          <h2 style="margin-top:10px">Let's build something</h2>
+          <p>Have a mobile app to build or improve? Send me a message with what you need and I will reply.</p>
+        </div>
+        <div class="rows">
+          <div class="row"><span class="label">Email</span><span class="v" id="email">Manojkur25@gmail.com</span><button class="copy" type="button" data-copy="email">Copy</button></div>
+          <div class="row"><span class="label">Phone</span><span class="v" id="phone">+91-9521032901</span><button class="copy" type="button" data-copy="phone">Copy</button></div>
+          <div class="row"><span class="label">LinkedIn</span><a class="v" href="https://www.linkedin.com/in/manoj-kumar-22b893236" target="_blank" rel="noopener">manoj-kumar-22b893236</a><span></span></div>
+          <div class="row"><span class="label">Location</span><span class="v">Jodhpur, Rajasthan, India</span><span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>Manoj Kumar · React Native Developer</span><span>Jodhpur, Rajasthan</span></div>
+</footer>
+
+<script>
+(function () {
+  var apps = [
+    { name: "Nama Water", short: "Nama Water", ini: "NW", h: 200, fw: "React Native", domain: "Utilities", stack: ["REST APIs", "Online payments"],
+      links: { android: "https://play.google.com/store/search?q=nama+water&c=apps", ios: "https://apps.apple.com/in/app/nama-water/id1504898635" },
+      about: "E-services app for Nama Water customers to manage water accounts and bills.",
+      points: ["Search bills, view monthly dues and pay online.", "Add water accounts and group them for follow-up.", "Upload self meter readings and view account statements."] },
+    { name: "Kreedo 6T Parent App", short: "Kreedo 6T", ini: "K6", h: 28, fw: "React Native", domain: "Edtech", stack: ["Backend integration"],
+      links: { android: "https://play.google.com/store/apps/details?id=com.kreedoapp" },
+      about: "Parent app to follow a child's academic progress, schedule and attendance.",
+      points: ["Built UI for timetable, reports and curriculum views.", "Connected the app to the backend to fetch and show educational data.", "Improved screen performance and responsiveness."] },
+    { name: "ZipSecure (Zipgrid)", short: "ZipSecure", ini: "ZS", h: 160, fw: "React Native", domain: "Security", stack: ["Biometrics", "Encrypted storage", "Firebase"],
+      links: { android: "https://play.google.com/store/apps/details?id=com.zipgrid.zipsecure" },
+      about: "Security and utility app built for user safety and convenience.",
+      points: ["Developed secure login, dashboard and settings screens.", "Implemented secure data sync, encrypted storage and biometric authentication.", "Integrated REST APIs and Firebase."] },
+    { name: "Zipgrid Neo", short: "Zipgrid Neo", ini: "ZN", h: 265, fw: "React Native", domain: "Productivity", stack: ["Firebase", "Notifications"],
+      links: { android: "https://play.google.com/store/search?q=Zipgrid%20Neo&c=apps", ios: "https://apps.apple.com/in/app/zipgrid-neo/id1045659771" },
+      about: "Productivity and task reminder app.",
+      points: ["Built task lists, reminder management and notifications.", "Implemented REST API and Firebase integrations for real-time updates.", "Improved responsiveness and performance."] },
+    { name: "Nifty Trader", short: "Nifty Trader", ini: "NT", h: 150, fw: "Flutter", domain: "Fintech", stack: ["Live market APIs", "Charts"],
+      links: { android: "https://play.google.com/store/search?q=nifty+trader&c=apps", ios: "https://apps.apple.com/in/app/niftytrader/id1587483980" },
+      about: "Trading app with live price, trend and market charts.",
+      points: ["Updated all trading charts for better visualization and readability.", "Integrated live market APIs for real-time stock and index data.", "Refactoring removed unnecessary re-renders, improving app performance by 25–30%."] },
+    { name: "Yuva Kabaddi Series", short: "Yuva Kabaddi", ini: "YK", h: 12, fw: "Flutter", domain: "Sports", stack: ["Live data APIs", "State management"],
+      links: { android: "https://play.google.com/store/apps/details?id=com.elev8sportz.yuvakabaddi", ios: "https://apps.apple.com/in/app/yuva-kabaddi-series-official/id1628806073" },
+      about: "App for live match tracking, schedules and player stats.",
+      points: ["Built screens for fixtures, team lineups and player performance dashboards.", "Integrated live data APIs for scores, team details and statistics.", "Optimized performance for faster loading and smoother navigation."] },
+    { name: "Doable Life", short: "Doable Life", ini: "DL", h: 285, fw: "React Native", domain: "Services", stack: ["Service platform"],
+      about: "App designed to optimize daily service needs and delivery.",
+      points: ["Created a platform for daily service provision.", "Focused the customer experience on quality and reliable service."] },
+    { name: "Practico", short: "Practico", ini: "PR", h: 335, fw: "React Native", domain: "Productivity", stack: ["Firebase", "REST APIs"],
+      links: { android: "https://play.google.com/store/search?q=Practico&c=apps" },
+      about: "Task and reminder app with interactive features.",
+      points: ["Developed UI components including task lists and reminders.", "Integrated REST APIs and Firebase for task data.", "Improved responsiveness and navigation."] },
+    { name: "Stylit", short: "Stylit", ini: "ST", h: 320, fw: "React Native", domain: "Appointments", stack: ["Scheduling"],
+      about: "Mobile app for scheduling beauty-related appointments.",
+      points: ["Designed and implemented a user-friendly interface.", "Optimized app performance for a better user experience."] }
+  ];
+
+  function bg(h) { return "linear-gradient(145deg, hsl(" + h + " 72% 54%), hsl(" + ((h + 28) % 360) + " 70% 36%))"; }
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
+
+  // hero phone
+  var hh = document.getElementById("heroHome");
+  apps.forEach(function (a) {
+    var d = el("div");
+    var ic = el("span", "icon", a.ini); ic.style.background = bg(a.h);
+    d.appendChild(ic); d.appendChild(el("small", "", a.short));
+    hh.appendChild(d);
+  });
+
+  // project cards
+  var grid = document.getElementById("projects-grid");
+  var cards = apps.map(function (a) {
+    var c = el("article", "proj");
+    c.setAttribute("data-fw", a.fw);
+    var top = el("div", "ic");
+    var ic = el("span", "icon", a.ini); ic.style.background = bg(a.h); ic.setAttribute("aria-hidden", "true");
+    var t = el("div");
+    t.appendChild(el("div", "dom", a.domain));
+    t.appendChild(el("h3", "", a.name));
+    top.appendChild(ic); top.appendChild(t);
+    c.appendChild(top);
+    c.appendChild(el("p", "about", a.about));
+    var ul = el("ul");
+    a.points.forEach(function (p) { ul.appendChild(el("li", "", p)); });
+    c.appendChild(ul);
+    var tags = el("div", "tags");
+    tags.appendChild(el("span", "tag fw", a.fw));
+    a.stack.forEach(function (s) { tags.appendChild(el("span", "tag", s)); });
+    c.appendChild(tags);
+    if (a.links) {
+      var st = el("div", "stores");
+      [["android", "Play Store"], ["ios", "App Store"]].forEach(function (p) {
+        if (a.links[p[0]]) {
+          var l = el("a", "store", p[1] + " ↗");
+          l.href = a.links[p[0]]; l.target = "_blank"; l.rel = "noopener";
+          st.appendChild(l);
+        }
+      });
+      c.appendChild(st);
+    }
+    grid.appendChild(c);
+    return c;
+  });
+
+  // filters
+  var fbtns = document.querySelectorAll("#filters button");
+  fbtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var f = b.getAttribute("data-f");
+      fbtns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      cards.forEach(function (c) { c.hidden = !(f === "All" || c.getAttribute("data-fw") === f); });
+    });
+  });
+
+  // copy buttons
+  document.querySelectorAll(".copy").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var node = document.getElementById(btn.getAttribute("data-copy"));
+      function reset() { setTimeout(function () { btn.textContent = "Copy"; }, 1600); }
+      function fallback() {
+        var rng = document.createRange(); rng.selectNodeContents(node);
+        var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(rng);
+        btn.textContent = "Selected"; reset();
+      }
+      try {
+        navigator.clipboard.writeText(node.textContent).then(function () { btn.textContent = "Copied"; reset(); }, fallback);
+      } catch (e) { fallback(); }
+    });
+  });
+})();
+</script>
+
+</body></html>
